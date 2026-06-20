@@ -1,0 +1,78 @@
+STUDENT MANAGEMENT SYSTEM 
+
+Name: Sridharshini 
+Course: B.Sc. Computer Science (Cyber Security)
+Semester: III
+College: Sona College of Arts and Science
+University: Periyar University, Salem
+
+1. PROBLEM STATEMENT
+Educational institutions need a simple way to manage student records 
+without paper registers. Manual record-keeping is slow and error-prone.
+This project builds a console-based Student Management System in Python 
+to add, view, search, and delete student names through a menu-driven 
+interface.
+
+2. REQUIREMENTS
+Functional:
+- Add a new student name
+- View all students
+- Search a student by name
+- Delete a student by name
+- Exit the program safely
+- Show message for invalid menu choice
+
+Non-Functional:
+- Simple, beginner-friendly interface
+- Runs in a continuous loop until exit
+- Fast response for small data
+
+Software: Python 3.x, no external library needed
+Hardware: Any standard PC
+
+3. ALGORITHM
+1. Start, initialize empty list "students"
+2. Display menu (Add/View/Search/Delete/Exit)
+3. Read user choice
+4. Choice 1 -> read name, append to list
+5. Choice 2 -> print all names in list
+6. Choice 3 -> read name, check using "in" operator
+7. Choice 4 -> read name, remove if found
+8. Choice 5 -> print message, break loop
+9. Else -> print "Invalid Choice"
+10. Repeat until exit
+11. Stop
+
+4. SOURCE CODE
+(See student_management.py file in this repository)
+
+5. TESTING
+TC01: Add student -> "Student added successfully!" -> Pass
+TC02: View (with data) -> prints all names -> Pass
+TC03: View (empty list) -> prints header only, no error -> Pass
+TC04: Search existing -> "Student found!" -> Pass
+TC05: Search non-existing -> "Student not found!" -> Pass
+TC06: Delete existing -> "Student deleted!" -> Pass
+TC07: Delete non-existing -> "Student not found!" -> Pass
+TC08: Invalid choice -> "Invalid Choice" -> Pass
+TC09: Exit -> "Thank You!" program stops -> Pass
+
+6. BUGS FOUND AND FIXES
+- Duplicate names allowed: No check before adding. Fix: check 
+  "if name in students" before append.
+- Case-sensitive search/delete: "dharshey" won't match "Dharshey". 
+  Fix: use .lower() for comparison.
+- Blank names accepted: Empty input is added as valid record. 
+  Fix: validate with name.strip().
+- No persistent storage: Data lost when program closes. 
+  Fix: add file handling (.txt/.csv) to save/load data.
+
+7. NEW FEATURES (FUTURE SCOPE)
+- OOP design with a Student class
+- File handling to save/load records
+- Exception handling (try-except) for invalid input
+- Use dictionary/collections for faster lookup
+- Add roll number, department, marks fields
+- Update feature for existing records
+- Sorting and summary reports
+- GUI version using Tkinter
